@@ -124,9 +124,16 @@ function fail(reason){$('load').hidden=true;menu();info('战场载入失败',rea
 function start(e){
   if(e?.pointerType==='touch'||isTouch())document.body.classList.add('touch');
   feedback();close();$('home').hidden=true;$('play').hidden=false;$('load').hidden=false;
-  if(!window.combat){addEventListener('load',()=>{if(!window.combat)fail('部分资源未能加载，请刷新页面重试。');else window.combat.start()},{once:true});if(document.readyState==='complete')fail('部分资源未能加载，请刷新页面重试。');return}
+  if(!window.combat){
+    const launch=()=>window.combat?window.combat.start():fail('部分资源未能加载，请刷新页面重试。');
+    if(scriptsReady)launch();
+    else document.addEventListener('DOMContentLoaded',launch,{once:true});
+    return
+  }
   window.combat.start();
 }
+let scriptsReady=document.readyState==='complete';
+document.addEventListener('DOMContentLoaded',()=>{scriptsReady=true},{once:true});
 $('start').onclick=start;
 window.addEventListener('keydown',e=>{
   if(!D.hidden){
@@ -139,4 +146,6 @@ window.addEventListener('keydown',e=>{
   if(!$('home').hidden&&e.code==='Enter'&&document.activeElement===document.body){e.preventDefault();start()}
 });
 window.menuUI={cfg,fail,pause,result,ready(){ $('load').hidden=true },isTouch};
+$('start').querySelector('span').textContent='开始游戏';
+$('home').removeAttribute('inert');
 })();

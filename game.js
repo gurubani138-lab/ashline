@@ -6,8 +6,20 @@ const {cfg,isTouch}=menuUI, audio=window.ashAudio||{init(){},sfx(){},volume(){},
 const keys=new Set(),touches=new Map(),{sin,cos,atan2,hypot,min,max}=Math;
 const sky=new Image();
 THREE.Cache.enabled=true;
-const ready=Promise.all(['sky.png','ash-road.webp','ash-kit.webp','ash-cut.webp'].map((src,i)=>new Promise(resolve=>{
-  const img=i?new Image():sky;img.onload=()=>{THREE.Cache.add(src,img);resolve(true)};img.onerror=()=>resolve(false);img.src=src;
+const textures=['sky.webp','ash-road.webp','ash-kit.webp','ash-cut.webp'];
+const status=$('load').querySelector('b');
+let loaded=0;
+status.textContent='正在载入战场 0 / '+textures.length;
+const ready=Promise.all(textures.map((src,i)=>new Promise(resolve=>{
+  const img=i?new Image():sky;
+  img.onload=()=>{
+    THREE.Cache.add(src,img);
+    loaded++;
+    status.textContent=loaded===textures.length?'正在进入第七隔离区':'正在载入战场 '+loaded+' / '+textures.length;
+    resolve(true);
+  };
+  img.onerror=()=>resolve(false);
+  img.src=src;
 })));
 let state='menu',renderer,sim,msg={},last=0,wasLocked=false,mouseFire=false,mouseAim=false,dragX=0,dragY=0,joyX=0,joyY=0,pausedAt=0;
 let tickID=0,measureAt=0,frames=0;

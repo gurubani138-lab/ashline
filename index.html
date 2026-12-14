@@ -6,9 +6,13 @@
 <meta name="theme-color" content="#121313">
 <title>灰烬防线 · ASHLINE</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="keyart.png" as="image" fetchpriority="high">
+<link rel="preload" href="keyart.webp" as="image" fetchpriority="high">
 <link rel="preload" href="barlow.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ui.css?v=2">
+<link rel="preload" href="sky.webp" as="image">
+<link rel="preload" href="ash-road.webp" as="image">
+<link rel="preload" href="ash-kit.webp" as="image">
+<link rel="preload" href="ash-cut.webp" as="image">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -29,7 +33,7 @@
 <symbol id="jump" viewBox="0 0 24 24"><path d="M12 18V3m-7 7 7-7 7 7M4 21h16"/></symbol>
 </defs></svg>
 <main id="game">
-  <section id="home">
+  <section id="home" inert>
     <div class="poster"></div>
     <canvas id="embers"></canvas>
     <div class="brand"><img alt="" src="mark.svg"><div><strong>SECTOR <b>07</b></strong><small>第七隔离区</small></div></div>
@@ -41,7 +45,7 @@
       <h1 aria-label="灰烬防线"><canvas id="logo" width="2110" height="544"></canvas></h1>
       <div class="latin"><i></i><span>ASHLINE</span><i></i></div>
       <nav id="menu" aria-label="游戏菜单">
-        <button class="action prime" id="start"><svg><use href="#focus"/></svg><span>开始游戏</span><em></em></button>
+        <button class="action prime" id="start"><svg><use href="#focus"/></svg><span>正在加载</span><em></em></button>
         <button class="action" id="guide"><svg><use href="#keys"/></svg><span>操作指南</span></button>
         <button class="action" id="settings"><svg><use href="#gear"/></svg><span>游戏设置</span></button>
       </nav>
@@ -63,7 +67,7 @@
       <button data-btn="jump" aria-label="跳跃"><svg><use href="#jump"/></svg></button>
     </div>
   </section>
-  <div id="load" hidden><img src="mark.svg" alt=""><b>正在进入第七隔离区</b><div><i></i></div></div>
+  <div id="load" hidden role="status"><img src="mark.svg" alt=""><b>正在启动游戏</b><div><i></i></div></div>
   <div id="dialog" hidden>
     <article role="dialog" aria-modal="true" aria-labelledby="heading">
       <header><div class="kicker"></div><h2 id="heading"></h2><button class="icon" id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button></header>
@@ -71,8 +75,18 @@
     </article>
   </div>
 </main>
-<script src="wordmark.js"></script>
-<script src="menu.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.menuUI)return;
+  const home=document.getElementById('home');
+  home.removeAttribute('inert');
+  home.querySelectorAll('button:not(#start)').forEach(button=>button.disabled=true);
+  home.querySelector('#start span').textContent='加载失败，重试';
+  home.querySelector('#start').onclick=()=>location.reload();
+});
+</script>
+<script defer fetchpriority="high" src="wordmark.js"></script>
+<script defer fetchpriority="high" src="menu.js?v=2"></script>
 <script defer src="three.min.js"></script>
 <script defer src="world.js"></script>
 <script defer src="creatures.js"></script>
@@ -82,5 +96,5 @@
 <script defer src="compat.js"></script>
 <script defer src="render.js"></script>
 <script defer src="hud.js"></script>
-<script defer src="game.js"></script>
+<script defer src="game.js?v=2"></script>
 </body></html>
