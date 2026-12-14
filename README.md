@@ -1,6 +1,8 @@
 # 灰烬防线 · ASHLINE
 
-一款运行在浏览器里的单人第一人称生存射击游戏。
+**[在线试玩《灰烬防线》](https://gurubani138-lab.github.io/ashline/)**
+
+一款运行在浏览器里的单人第一人称生存射击游戏。推荐在电脑上使用键盘和鼠标。
 
 ![第七隔离区](./keyart.png)
 
@@ -25,7 +27,7 @@
 
 这是静态项目，入口为根目录的 `index.html`。不需要安装 npm 依赖、运行构建命令或配置数据库。默认使用 WebGL，浏览器无法启用 WebGL 时会尝试兼容模式。
 
-在 GitHub 仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，指定包含本项目的分支及 **/(root)**，保存后等待部署完成。在 Pages 设置中点 **Visit site** 进入游戏。后续将修改提交到同一发布分支即可更新。
+本仓库的源码保存在 `main` 分支，GitHub Pages 从 `gh-pages` 分支的根目录发布。更新游戏时，先在 `main` 提交并测试，再将该版本同步到 `gh-pages`。可在 [Actions](https://github.com/gurubani138-lab/ashline/actions) 查看部署结果。
 
 本地开发可在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，然后访问 `http://127.0.0.1:8000/`。
 
